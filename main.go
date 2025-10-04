@@ -61,8 +61,11 @@ func main() {
 	initMongoDB()
 	router.POST("/register", register)
 	router.POST("/login", login)
-
-	router.Run(":8080")
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+	router.Run(":" + port)
 }
 func register(c *gin.Context) {
 	var user User
